@@ -35,6 +35,7 @@ ENTRY(reset_handler)
 SECTIONS
 {
 	.text : {
+		KEEP(*(.bootloader_section))            /* Bootloader should be first */
 		*(.vectors)	/* Vector table */
 		*(.text*)	/* Program code */
 		. = ALIGN(4);
