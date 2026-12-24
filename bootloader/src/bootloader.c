@@ -5,9 +5,7 @@
 #define BOOTLOADER_SIZE     (0X8000)
 #define MAIN_APP_START_ADDR (FLASH_BASE + BOOTLOADER_SIZE)
 
-void jump_to_main(void){
-  typedef void (*void_fn) (void);
-  
+void jump_to_main(void){  
   vector_table_t* main_vector_table = (vector_table_t*)(MAIN_APP_START_ADDR);
   main_vector_table->reset();
 }
