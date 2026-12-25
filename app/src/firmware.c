@@ -15,7 +15,7 @@
 #define TX_PIN    (GPIO2)
 
 static void vector_table_setup(void){
-  /* Adding offset to where the main application looks for the Interrupt vector table */
+  /* Adding offset to where the main application looks for the interrupt vector table */
   /* Because the bootloader sits at the start of the flash memory*/
   SCB_VTOR = BOOTLOADER_SIZE;
 }
