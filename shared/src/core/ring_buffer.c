@@ -1,4 +1,4 @@
-#include "ring_buffer.h"
+#include "core/ring_buffer.h"
 
 void ring_buffer_setup(ring_buffer_t* rb, uint8_t* buffer, uint8_t size){
     rb->buffer = buffer;
