@@ -7,8 +7,8 @@
 #include "core/uart.h"
 #include "core/system.h"
 #include "comms.h"
+#include "bl-flash.h"
 
-#define BOOTLOADER_SIZE     (0X8000)
 #define MAIN_APP_START_ADDR (FLASH_BASE + BOOTLOADER_SIZE)
 
 static void gpio_setup(void){
@@ -24,22 +24,25 @@ void jump_to_main(void){
 
 int main(void){
   system_setup();
-  gpio_setup();
-  uart_setup();
-  comms_setup();
+  // gpio_setup();
+  // uart_setup();
+  // comms_setup();
 
-  comms_packet_t packet = {
-    .length = 1,
-    .data = {1,2,3,4,5,6,7,8,9, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff},
-    .crc = 0
-  };
+  uint8_t data[1024] = {0};
+  for(uint16_t i = 0; i < 1024; i++){
+    data[i] = i & 0xff;
+  }
 
-  packet.crc = comms_compute_crc(&packet);
-
+  bl_flash_erase_main_application();
+  bl_flash_write(0x8008000, data, 1024);
+  bl_flash_write(0x800C000, data, 1024);
+  bl_flash_write(0x8010000, data, 1024);
+  bl_flash_write(0x8020000, data, 1024);
+  bl_flash_write(0x8040000, data, 1024);
+  bl_flash_write(0x8060000, data, 1024);
+  
   while(1){
-    comms_write(&packet);
     
-    system_delay(500);
   }
   // TODO: Teardown
   jump_to_main();
