@@ -5,15 +5,6 @@
 #include "core/system.h"
 #include "core/uart.h"
 
-#define BOOTLOADER_SIZE (0x8000)
-
-#define LED_PORT (GPIOA)
-#define LED_PIN  (GPIO5)
-
-#define UART_PORT (GPIOA)
-#define RX_PIN    (GPIO3)
-#define TX_PIN    (GPIO2)
-
 static void vector_table_setup(void){
   /* Adding offset to where the main application looks for the interrupt vector table */
   /* Because the bootloader sits at the start of the flash memory*/
