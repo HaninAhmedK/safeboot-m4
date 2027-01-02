@@ -1,29 +1,28 @@
 {
+  "version": "0.2.0",
   "configurations": [
     {
       "name": "Debug Application",
       "cwd": "${workspaceFolder}/app",
       "executable": "./firmware.elf",
-      "serverpath": "/usr/bin/JLinkGDBServer",
-      "servertype": "jlink",
+      "servertype": "openocd",
+      "configFiles": ["interface/stlink.cfg", "target/stm32f4x.cfg"],
+      "gdbPath": "gdb-multiarch",
       "request": "launch",
       "type": "cortex-debug",
-      "device": "STM32F401RE",
       "runToEntryPoint": "main",
-      "interface": "swd",
       "preLaunchTask": "build_debug"
     },
     {
       "name": "Attach to active",
       "cwd": "${workspaceFolder}/app",
       "executable": "./firmware.elf",
-      "serverpath": "/usr/bin/JLinkGDBServer",
-      "servertype": "jlink",
+      "servertype": "openocd",
+      "configFiles": ["interface/stlink.cfg", "target/stm32f4x.cfg"],
+      "gdbPath": "gdb-multiarch",
       "request": "attach",
       "type": "cortex-debug",
-      "device": "STM32F401RE",
-      "runToEntryPoint": "main",
-      "interface": "swd",
+      "runToEntryPoint": "main"
     }
   ]
 }
